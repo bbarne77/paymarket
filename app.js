@@ -1,11 +1,11 @@
 'use strict';
 const products = [
-  { title:'ChatGPT', maker:'OpenAI', style:'openai', icon:'openai', text:'Для работы с текстом, анализа файлов и создания изображений.',
+  { title:'ChatGPT', maker:'OpenAI', style:'openai', icon:'openai', text:'Подписка Go или Plus на <strong>ваш личный аккаунт</strong> ChatGPT. Пароль не нужен.',
     plans:[{name:'ChatGPT Go', price:499, term:'1 месяц', start:'chatgpt_go'}, {name:'ChatGPT Plus',price:1499,term:'1 месяц',start:'chatgpt_plus'}, {name:'ChatGPT Pro',price:null,term:'1 месяц'}] },
-  { title:'Claude Pro', maker:'Anthropic', style:'anthropic', icon:'claude', text:'Для сложных задач, длинных документов и работы с кодом.',
-    plans:[{name:'Claude Pro',price:1799,term:'1 месяц',start:'claude_pro'}] },
-  { title:'Gemini', maker:'Google AI Pro', style:'google', icon:'gemini-color', text:'Для поиска информации и создания изображений в Nano Banana.',
-    plans:[{name:'Google AI Pro',price:349,term:'',start:'google_ai_pro'}] }
+  { title:'Claude PRO + KYC', maker:'Anthropic', style:'anthropic', icon:'claude', text:'Готовый аккаунт с пройденной проверкой личности.',
+    plans:[{name:'Claude PRO + KYC',price:3899,term:'1 месяц',start:'claude_pro'}] },
+  { title:'Gemini', maker:'Google AI Pro', style:'google', icon:'gemini-color', text:'Nano Banana Pro и 5 ТБ в облаке. Активация по ключу на вашем аккаунте Google.',
+    plans:[{name:'Google AI Pro',price:349,term:'3 месяца',start:'google_ai_pro'}] }
 ];
 const botLink = plan=>'https://t.me/payymarket_bot?start='+encodeURIComponent(plan.start);
 const buyLink = plan=>`<a href="${botLink(plan)}" class="primary telegram" target="_blank" rel="noopener noreferrer" aria-label="Купить в боте — ${plan.name}">
@@ -70,7 +70,7 @@ document.addEventListener('click',e=>{
   if(btn.matches('.close'))dlg.close();
 
   if(d.buy)checkout(+d.buy);
-  if('help' in d)show('Поддержка',`<p>Напишите одному из администраторов в Telegram. Если вопрос по заказу, укажите <strong>номер заказа</strong> и тариф. Если уже оплатили, добавьте время оплаты.</p>
+  if('help' in d)show('Поддержка',`<p>Напишите одному из администраторов в Telegram. Если вопрос по заказу, укажите сервис и тариф.</p>
   <div class="contacts">
     <a href="https://t.me/bbarne77" target="_blank" rel="noopener noreferrer" class="primary">Написать @bbarne77</a>
     <a href="https://t.me/mironcoin" target="_blank" rel="noopener noreferrer" class="primary">Написать @mironcoin</a>
